@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frumen bakery MVP</title>
+<meta name="claude:search" content="A landing page for Frumen, a small stone-ground bread bakery, used as a minimum viable product test. Visitors read about the bread, join a waitlist or ask about event orders, and take a short feedback survey with rating scales. Results tally live in a results panel for the team. Warm golden hero with an illustrated loaf in a window box, like a farmers market bakery website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e161b);--ink:light-dark(#1d2a31,#eef3f5);--muted:light-dark(#53636b,#a9b8bf);
+--sky1:light-dark(#1f7fae,#08202f);--sky2:light-dark(#e2ecf1,#34505f);--heroInk:light-dark(#15222a,#f3f6f7);
+--hero:#f2c443;--brown:light-dark(#1f6f95,#123448);--brownInk:#fff;
+--acc:light-dark(#9a5b08,#f2c443);--line:light-dark(#e1e8eb,#26343c);--panel:light-dark(#f3f7f8,#142028);
+--field:light-dark(#fff,#0a1216);
+--w1:light-dark(#d9a441,#b0802e);--w2:light-dark(#a8701c,#6e4a14);--w3:light-dark(#ebcd85,#7d6232)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.2vw,54px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lede{font-size:18.5px;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:var(--sky1);color:#fff}
+nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:700 26px Cinzel,Georgia,serif;letter-spacing:.06em;text-decoration:none;margin-right:auto;color:var(--hero);text-shadow:0 1px 0 #8a5f0c}
+.links{display:flex;gap:4px;overflow-x:auto}
+.links a{flex:none;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}
+.links a:hover{background:rgba(255,255,255,.14)}
+@media(max-width:640px){.links .opt{display:none}}
+.hero{position:relative;overflow:hidden;color:var(--heroInk);background:linear-gradient(180deg,var(--sky1) 0%,color-mix(in srgb,var(--sky1) 45%,var(--sky2)) 32%,var(--sky2) 62%)}
+.clouds{position:absolute;inset:0 0 auto;width:100%;height:70%}
+.hin{position:relative;z-index:2;text-align:center;max-width:880px;margin:0 auto;padding-bottom:clamp(190px,30vw,330px)}
+.mark{font:700 clamp(54px,13vw,168px)/1 Cinzel,Georgia,serif;letter-spacing:.05em;color:var(--hero);text-shadow:0 2px 0 #b07d14,0 4px 0 #8a5f0c,0 12px 28px rgba(0,0,0,.35);margin:0 0 .28em}
+.hero h1{font-size:clamp(27px,3.8vw,42px)}
+.hero p{font-size:19px;margin-inline:auto}
+.hero .btns{justify-content:center}
+.field{position:absolute;left:0;bottom:0;width:100%;height:clamp(200px,30vw,350px);z-index:1;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16.5px Figtree,sans-serif;text-decoration:none;border:2px solid var(--brown);background:var(--brown);color:var(--brownInk);cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.hero .btn{border-color:var(--heroInk)}
+.hero .btn:not(.ghost){background:var(--hero);border-color:#c8931c;color:#1d2a31}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.seg label:focus-within,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.where{margin-top:18px;font-weight:600;font-size:15px;opacity:.85}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.kern{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.kern figure{margin:0;background:var(--panel);border-radius:16px;padding:18px;text-align:center}
+.kern figcaption{font-weight:700;margin-top:6px}
+.kern small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+.kern svg{width:100%;max-width:210px;height:auto}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:28px;counter-reset:s}
+.steps div{padding:14px 14px 0 0;border-top:4px solid var(--brownInk)}
+.steps b{display:block;font:20px Cinzel,Georgia,serif;margin-bottom:4px}
+.steps span{font-size:15px;opacity:.85}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+.dark{background:var(--brown);color:var(--brownInk)}
+.dark .lede{color:color-mix(in srgb,var(--brownInk) 75%,transparent)}
+.loaves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:900px){.loaves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.loaves{grid-template-columns:minmax(0,1fr)}}
+.loaf{background:var(--panel);border-radius:18px;padding:18px}
+.loaf svg{width:100%;height:auto;display:block;margin-bottom:8px}
+.loaf p{font-size:15.5px;color:var(--muted);margin:0}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.big{font:clamp(38px,5vw,60px)/1 Cinzel,Georgia,serif;color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
+.facts div{border-top:2px solid var(--line);padding-top:12px}
+@media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:18px}
+label.f{display:grid;gap:6px;font-weight:600}
+input[type=text],input[type=email],textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);width:100%;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font-weight:700;padding:0;margin-bottom:8px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.seg label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--field);font-weight:600;font-size:15.5px}
+.chips label{text-transform:capitalize}
+.chips input,.seg input{accent-color:var(--acc);width:18px;height:18px;margin:0}
+.chips label:has(input:checked),.seg label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--field))}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{width:48px;justify-content:center;padding:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+@media(max-width:560px){.rate{grid-template-columns:minmax(0,1fr)}}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);max-width:270px}
+.card{background:var(--panel);border-radius:22px;padding:clamp(18px,3vw,34px)}
+.q{counter-increment:q}
+.q>legend::before{content:counter(q) ". ";color:var(--acc)}
+#survey{counter-reset:q}
+.thanks{display:none;background:color-mix(in srgb,var(--acc) 12%,var(--panel));border-radius:14px;padding:16px 18px;font-weight:600}
+.thanks.on{display:block}
+.err{color:var(--acc);font-weight:600;min-height:1em;margin:0}
+.res .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:20px 0 30px}
+@media(max-width:760px){.res .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpis div{border-top:3px solid var(--brownInk);padding-top:10px}
+.kpis b{display:block;font:clamp(32px,4vw,46px)/1.05 Cinzel,Georgia,serif}
+.kpis span{font-size:14.5px;opacity:.8}
+.bars{display:grid;gap:8px;margin-bottom:26px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 3.2em}.bar .t{grid-column:1/-1}}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--hero)}
+.dark .bar i{background:var(--hero)}
+.bar .tr{background:color-mix(in srgb,var(--brownInk) 14%,transparent);border-radius:7px}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.quotes{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.quotes li{background:color-mix(in srgb,var(--brownInk) 8%,transparent);border-radius:10px;padding:10px 14px;font-size:15.5px}
+.dark .btn{background:var(--brownInk);color:var(--brown);border-color:var(--brownInk)}
+.dark .btn.ghost{background:transparent;color:var(--brownInk)}
+.empty{opacity:.8;font-style:italic}
+.hyp{font:clamp(20px,2.4vw,26px)/1.35 Cinzel,Georgia,serif;max-width:40ch;border-left:4px solid var(--acc);padding-left:20px;margin:10px 0 26px}
+.targets{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.targets li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.targets b{font:24px Cinzel,Georgia,serif;color:var(--acc)}
+footer{background:var(--sky1);color:#fff;font-size:15px}
+footer .in>span:first-child{color:var(--hero);font-weight:700;letter-spacing:.05em}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+<a class="logo" href="#top">Frumen</a>
+<div class="links"><a class="opt" href="#why">Why stone-ground</a><a class="opt" href="#bread">The bread</a><a class="opt" href="#events">Events</a><a href="#join">Waitlist</a><a href="#feedback">Survey</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+<svg class="clouds" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<defs><filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="22"/></filter></defs>
+<g fill="#fff" filter="url(#soft)" opacity=".55">
+<ellipse cx="160" cy="120" rx="230" ry="60"/><ellipse cx="520" cy="200" rx="300" ry="70"/><ellipse cx="980" cy="110" rx="260" ry="62"/>
+<ellipse cx="820" cy="300" rx="320" ry="80"/><ellipse cx="240" cy="330" rx="300" ry="80"/><ellipse cx="1120" cy="260" rx="200" ry="60"/>
+</g>
+</svg>
+<div class="band hin">
+<div class="mark">FRUMEN</div>
+<h1>Bread milled the way it was 1,000 years ago</h1>
+<p>Frumen bakes stone-ground bread from whole-kernel flour, so the bran, germ, fiber and flavor stay in. Local grain, honest ingredients, an affordable price.</p>
+<div class="btns"><a class="btn" href="#join">Join the waitlist</a><a class="btn ghost" href="#feedback">Take the 2-minute survey</a></div>
+<div class="where">Coming to farmers markets and fairs around Ludlow and Western Mass</div>
+</div>
+<svg class="field" id="field" viewBox="0 0 1200 350" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A field of golden wheat under a blue sky"></svg>
+</header>
+
+<section class="band" id="why"><div class="in grid2">
+<div>
+<h2>Modern flour leaves the good part at the mill</h2>
+<p class="lede">Most flour today is ground very fine on high-speed steel rollers. The heat damages nutrients, and the bran and germ get stripped out. That means bread that's harder to digest and spikes your blood sugar.</p>
+<p>Stone milling grinds the whole kernel slowly and coarsely. Nothing is sifted away, so the fiber, natural vitamins and real flavor end up in your loaf.</p>
+</div>
+<div class="kern">
+<figure>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<ellipse cx="100" cy="100" rx="58" ry="84" fill="none" stroke="#b8a48a" stroke-width="10" stroke-dasharray="10 9"/>
+<ellipse cx="100" cy="100" rx="48" ry="74" fill="#f6ead3" stroke="#d9c4a3" stroke-width="2"/>
+<ellipse cx="100" cy="160" rx="16" ry="12" fill="none" stroke="#b8a48a" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="100" y="98" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="#6b5444">starch only</text>
+</svg>
+<figcaption>Steel roller mill<small>Bran and germ removed</small></figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<ellipse cx="100" cy="100" rx="58" ry="84" fill="#a8652a"/>
+<ellipse cx="100" cy="100" rx="48" ry="74" fill="#f2dcb2"/>
+<ellipse cx="100" cy="160" rx="16" ry="12" fill="#e3a52b"/>
+<text x="100" y="40" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="#5a3417">bran</text>
+<text x="100" y="104" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="#5a3417">endosperm</text>
+<text x="100" y="140" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="#5a3417">germ</text>
+</svg>
+<figcaption>Frumen stone mill<small>The whole kernel stays in</small></figcaption>
+</figure>
+</div>
+</div></section>
+
+<section class="band dark"><div class="in">
+<h2>From Northeast farms to a window box</h2>
+<p class="lede">Every step is out in the open. You see the bread before you buy it, and the label tells you everything in it.</p>
+<div class="steps">
+<div><b>Grain</b><span>Wheat, rye and spelt from several Northeast farms</span></div>
+<div><b>Stone-milled</b><span>Whole-kernel flour from Ground Up in Holyoke</span></div>
+<div><b>Stored fresh</b><span>Small, dated batches, oldest used first</span></div>
+<div><b>Mixed and proofed</b><span>Kneaded and given time to rise</span></div>
+<div><b>Baked</b><span>Electric deck oven in a licensed kitchen</span></div>
+<div><b>Window box</b><span>Clear lid and a full ingredient label</span></div>
+</div>
+</div></section>
+
+<section class="band" id="bread"><div class="in">
+<h2>The bread</h2>
+<p class="lede">Simple loaves with no unnecessary ingredients. Better flavor than factory bread, without the bakery-cafe price.</p>
+<div class="loaves" id="loaves"></div>
+<p class="note">Sample lineup for this test. Tell us in the survey which ones you'd actually buy.</p>
+</div></section>
+
+<section class="band" id="events" style="background:var(--panel)"><div class="in grid2">
+<div>
+<h2>Feeding a crowd?</h2>
+<p class="lede">Frumen bakes made-to-order batches for weddings, large parties and events. Same stone-ground bread, boxed and ready for your table.</p>
+<div class="btns"><a class="btn" href="#join" id="evBtn">Ask about an event order</a></div>
+</div>
+<div class="facts" style="margin:0">
+<div><div class="big">Warm</div>Delivered in insulated bags</div>
+<div><div class="big">Boxed</div>Ready at room temperature</div>
+<div><div class="big">Pickup</div>Straight from the bakery</div>
+</div>
+</div></section>
+
+<section class="band" id="join"><div class="in grid2" style="align-items:start">
+<div>
+<h2>Be first in line</h2>
+<p class="lede">Market dates are coming soon. Join the waitlist and we'll tell you where to find Frumen first.</p>
+<p>Only the Frumen team sees what you enter here. Email is optional.</p>
+</div>
+<div class="card">
+<form id="wl" novalidate>
+<div class="row2">
+<label class="f">Name<input type="text" id="wName" autocomplete="name" required></label>
+<label class="f">Town<input type="text" id="wTown" placeholder="Ludlow"></label>
+</div>
+<label class="f">Email (optional)<input type="email" id="wEmail" autocomplete="email"></label>
+<fieldset><legend>I'm interested in</legend><div class="chips" id="wInt"></div></fieldset>
+<label class="f" id="evWrap" hidden>Tell us about the event<textarea id="wEvent" placeholder="Date, type of event, about how many guests"></textarea></label>
+<p class="err" id="wErr"></p>
+<button class="btn" type="submit" id="wGo">Join the waitlist</button>
+<div class="thanks" id="wThanks" role="status"></div>
+</form>
+</div>
+</div></section>
+
+<section class="band" id="feedback" style="background:var(--panel)"><div class="in">
+<h2>Tell us what you think</h2>
+<p class="lede">Two minutes, no name needed. Your answers decide what Frumen bakes first.</p>
+<form id="survey" class="card" style="background:var(--bg)" novalidate>
+<fieldset class="q"><legend>Would you buy a Frumen loaf?</legend><div class="chips" id="sBuy"></div></fieldset>
+<fieldset class="q"><legend>What would you pay for one loaf?</legend><div class="chips" id="sPay"></div></fieldset>
+<fieldset class="q"><legend>How important is each of these to you?</legend>
+<div class="scale" style="justify-self:end;width:270px"><span>1 = not important</span><span>5 = very</span></div>
+<div id="sFeat"></div></fieldset>
+<fieldset class="q"><legend>Which loaves would you try?</legend><div class="chips" id="sLoaf"></div></fieldset>
+<fieldset class="q"><legend>How easy was this page to use?</legend>
+<div class="rate" style="border:0;padding:0"><div class="seg" id="sEase"></div><div class="scale" style="width:270px"><span>1 = confusing</span><span>5 = very easy</span></div></div>
+<label class="f" style="font-weight:400">Any problems? (optional)<textarea id="sIssues" placeholder="Anything that was confusing or didn't work"></textarea></label>
+</fieldset>
+<fieldset class="q"><legend>What's missing that would make Frumen better?</legend>
+<textarea id="sMissing" aria-label="What's missing" placeholder="A product, a feature, a place to buy, anything"></textarea></fieldset>
+<fieldset class="q"><legend>How well does Frumen solve the problem of finding bread that's healthy, affordable and tastes real?</legend>
+<div class="rate" style="border:0;padding:0"><div class="seg" id="sSolve"></div><div class="scale" style="width:270px"><span>1 = not at all</span><span>5 = completely</span></div></div>
+</fieldset>
+<p class="err" id="sErr"></p>
+<div><button class="btn" type="submit" id="sGo">Send my answers</button></div>
+<div class="thanks" id="sThanks" role="status"></div>
+</form>
+</div></section>
+
+<section class="band dark res" id="results"><div class="in">
+<h2>Test results</h2>
+<p class="lede" id="rState">Loading results…</p>
+<div id="rBody" hidden>
+<div class="kpis" id="kpis"></div>
+<div class="cols">
+<div><h3>Would they buy?</h3><div class="bars" id="rBuy"></div>
+<h3>Price they'd pay</h3><div class="bars" id="rPay"></div>
+<h3>Loaves they'd try</h3><div class="bars" id="rLoaf"></div></div>
+<div><h3>Feature importance (average of 5)</h3><div class="bars" id="rFeat"></div>
+<h3>What's missing</h3><ul class="quotes" id="rMiss"></ul>
+<h3>Problems using the page</h3><ul class="quotes" id="rIss"></ul></div>
+</div>
+<h3>Waitlist</h3><ul class="quotes" id="rWl"></ul>
+<div class="btns"><button class="btn" type="button" id="copy">Copy results summary</button><span id="copyMsg" role="status" style="align-self:center"></span></div>
+</div>
+</div></section>
+
+<section class="band" id="test"><div class="in grid2" style="align-items:start">
+<div>
+<h2>How this page tests Frumen</h2>
+<p class="lede">This website is Frumen's minimum viable product: a landing page that measures real interest before a single loaf is sold.</p>
+<p class="hyp" id="hyp">If Frumen sells stone-ground, whole-grain bread made from local grain, in window boxes with full ingredient labels at Western Mass markets and fairs, then people who care about health, tradition and buying local will choose it over grocery-store bread and pay a fair price for it.</p>
+</div>
+<div>
+<h3>It works if</h3>
+<ul class="targets">
+<li><b>60%+</b><span>of people surveyed say they would probably or definitely buy</span></li>
+<li><b>10+</b><span>people join the waitlist or ask about an event</span></li>
+<li><b>Top 3</b><span>stone-ground grain, nutrition or the ingredient label rank among the most important features</span></li>
+<li><b>4 of 5</b><span>average or better for solving the problem</span></li>
+<li><b>4 of 5</b><span>average or better for ease of use</span></li>
+</ul>
+<p class="note">Targets set before testing began.</p>
+</div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="in">
+<span style="font:700 24px Cinzel,Georgia,serif">FRUMEN</span>
+<span>Tradition · Nourishment · Community</span>
+<span>Stone-ground bread for Ludlow and Western Mass</span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOAVES=[
+ {id:'wheat',n:'Stone-ground wheat',d:'Everyday whole-wheat loaf for toast and sandwiches',c:'#b5692c',t:'#7b4219'},
+ {id:'rye',n:'Stone-ground rye',d:'Dense, dark and hearty, with a deep tangy flavor',c:'#6e3d1c',t:'#4a2610'},
+ {id:'spelt',n:'Stone-ground spelt',d:'Nutty ancient grain, a little lighter than wheat',c:'#c98a3e',t:'#8a5a22'},
+ {id:'baked',n:'Other baked goods',d:'Rolls and seasonal bakes from the same flour',c:'#d9a04f',t:'#9b6a2a'}];
+const BUY=[['def','Definitely'],['prob','Probably'],['unsure','Not sure'],['probnot','Probably not'],['no','No']];
+const PAY=[['5','$5–6'],['7','$7–8'],['9','$9–10'],['11','$11+']];
+const FEAT=[['stone','Stone-ground whole grain'],['nutr','More fiber and nutrients'],['taste','Flavor'],['local','Local Northeast grain'],['clear','Window box and full ingredient label'],['price','Affordable price'],['events','Made-to-order event batches'],['deliv','Delivery or pickup']];
+
+{
+ let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const H=350;
+ const head=(x,y,s,a,op)=>{
+  const n=9,L=58*s;let g='';
+  for(let i=0;i<n;i++){const cy=i*L/n,sd=i%2?1:-1;
+   g+=`<line x1="${sd*3*s}" y1="${cy}" x2="${sd*13*s}" y2="${cy-30*s}" stroke="var(--w3)" stroke-width="${0.9*s}"/>`+
+      `<ellipse cx="${sd*3.4*s}" cy="${cy}" rx="${3.8*s}" ry="${7*s}" transform="rotate(${sd*18} ${sd*3.4*s} ${cy})" fill="var(--w1)" stroke="var(--w2)" stroke-width="${0.6*s}"/>`}
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})" opacity="${op}"><line x1="0" y1="${L}" x2="0" y2="${H-y+60}" stroke="var(--w2)" stroke-width="${1.6*s}"/>${g}</g>`};
+ let s=`<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--w3)"/><stop offset="1" stop-color="var(--w1)"/></linearGradient></defs>`+
+  `<path d="M0 200 C150 184 300 206 450 192 S750 180 900 196 S1100 186 1200 194 V350 H0Z" fill="url(#wg)"/>`;
+ for(let i=0;i<150;i++)s+=head(r()*1200,170+r()*60,0.45+r()*0.2,-10+r()*20,.75);
+ for(let i=0;i<46;i++)s+=head(r()*1200,120+r()*70,0.8+r()*0.35,-12+r()*24,.95);
+ for(let i=0;i<9;i++)s+=head(40+i*140+r()*60,30+r()*80,1.5+r()*0.6,-14+r()*28,1);
+ $('field').innerHTML=s;
+}
+
+$('loaves').innerHTML=LOAVES.map(l=>`<div class="loaf"><svg viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="96" rx="84" ry="9" fill="#000" opacity=".12"/><path d="M18 90 C14 30 186 30 182 90 Z" fill="${l.t}"/><path d="M26 86 C24 40 176 40 174 86 Z" fill="${l.c}"/><g stroke="#f0d3a4" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85"><path d="M60 62 L78 48"/><path d="M92 62 L110 48"/><path d="M124 62 L142 48"/></g></svg><h3>${l.n}</h3><p>${l.d}</p></div>`).join('');
+
+const short=l=>l.n.replace('Stone-ground ','').replace(/\b\w/g,c=>c.toUpperCase());
+const chip=(name,type,[v,t])=>`<label><input type="${type}" name="${name}" id="${name}_${v}" value="${v}">${t}</label>`;
+const seg=name=>[1,2,3,4,5].map(n=>`<label><input type="radio" name="${name}" id="${name}_${n}" value="${n}">${n}</label>`).join('');
+$('wInt').innerHTML=[...LOAVES.map(l=>[l.id,short(l)]),['event','An event order']].map(x=>chip('wi','checkbox',x)).join('');
+$('sBuy').innerHTML=BUY.map(x=>chip('buy','radio',x)).join('');
+$('sPay').innerHTML=PAY.map(x=>chip('pay','radio',x)).join('');
+$('sLoaf').innerHTML=LOAVES.map(l=>chip('sl','checkbox',[l.id,short(l)])).join('');
+$('sFeat').innerHTML=FEAT.map(([k,t])=>`<div class="rate"><span>${t}</span><div class="seg" role="radiogroup" aria-label="${t}">${seg('f_'+k)}</div></div>`).join('');
+$('sEase').innerHTML=seg('ease');$('sSolve').innerHTML=seg('solve');
+
+const evBox=$('wi_event');
+const evSync=()=>{$('evWrap').hidden=!evBox.checked};
+evBox.addEventListener('change',evSync);
+$('evBtn').addEventListener('click',()=>{evBox.checked=true;evSync();setTimeout(()=>$('wName').focus(),400)});
+
+const picked=name=>[...document.querySelectorAll(`input[name="${name}"]:checked`)].map(e=>e.value);
+const one=name=>picked(name)[0]||null;
+const uid=()=>(self.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));
+
+let db=null,dbReady=false,ROWS={signups:[],survey:[]},live=false;
+const LKEY='frumen-mvp-local';
+const local=()=>{try{return JSON.parse(localStorage.getItem(LKEY))||{signups:[],survey:[]}}catch(e){return{signups:[],survey:[]}}};
+const saveLocal=(col,row)=>{try{const d=local();d[col].push(row);localStorage.setItem(LKEY,JSON.stringify(d))}catch(e){}};
+
+async function save(col,row){
+ if(db){
+  try{await db.doc(col+'/'+uid()).set(row);return 'online'}catch(e){}
+  try{const u=await window.claude?.use?.('user');const me=u&&await u.id();if(me){await db.doc(col+'/'+me).set(row);return 'online'}}catch(e){}
+ }
+ saveLocal(col,row);if(!live){ROWS=local();render()}
+ return 'local';
+}
+
+$('wl').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('wName').value.trim();
+ if(!name){$('wErr').textContent='Please add your name.';$('wName').focus();return}
+ $('wErr').textContent='';$('wGo').disabled=true;
+ const row={name,town:$('wTown').value.trim(),email:$('wEmail').value.trim(),interests:picked('wi'),event:evBox.checked?$('wEvent').value.trim():'',at:Date.now()};
+ const how=await save('signups',row);
+ $('wGo').disabled=false;e.target.reset();evSync();
+ $('wThanks').textContent=`Thanks, ${name}! You're on the list.`+(how==='local'?' (Saved on this device only.)':'');
+ $('wThanks').classList.add('on');
+});
+
+$('survey').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const buy=one('buy');
+ if(!buy){$('sErr').textContent='Please answer question 1: would you buy a Frumen loaf?';$('sBuy').scrollIntoView({block:'center'});return}
+ $('sErr').textContent='';$('sGo').disabled=true;
+ const feat={};FEAT.forEach(([k])=>{const v=one('f_'+k);if(v)feat[k]=+v});
+ const row={buy,pay:one('pay'),feat,loaves:picked('sl'),ease:+one('ease')||null,issues:$('sIssues').value.trim(),missing:$('sMissing').value.trim(),solve:+one('solve')||null,at:Date.now()};
+ const how=await save('survey',row);
+ $('sGo').disabled=false;e.target.reset();
+ $('sThanks').textContent='Thank you! Your answers were sent to Frumen.'+(how==='local'?' (Saved on this device only.)':'');
+ $('sThanks').classList.add('on');$('sThanks').scrollIntoView({block:'center'});
+});
+
+const pct=(n,d)=>d?Math.round(n/d*100):0;
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const bars=(items,max,fmt)=>items.map(([t,v])=>`<div class="bar"><span class="t">${esc(t)}</span><span class="tr"><i style="width:${max?Math.max(2,v/max*100):0}%"></i></span><em>${fmt(v)}</em></div>`).join('');
+const quotes=list=>list.length?list.map(q=>`<li>${esc(q)}</li>`).join(''):'<li class="empty">Nothing yet</li>';
+let summary='';
+
+function render(){
+ const S=ROWS.survey,W=ROWS.signups,n=S.length;
+ $('rBody').hidden=false;
+ const yes=S.filter(r=>r.buy==='def'||r.buy==='prob').length;
+ const ease=avg(S.map(r=>r.ease).filter(Boolean)),solve=avg(S.map(r=>r.solve).filter(Boolean));
+ const f1=x=>x==null?'–':x.toFixed(1);
+ $('kpis').innerHTML=[[n?pct(yes,n)+'%':'–','would probably or definitely buy'],[W.length,'on the waitlist'],[f1(solve),'solves the problem (of 5)'],[f1(ease),'ease of use (of 5)']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+ const buyC=BUY.map(([v,t])=>[t,S.filter(r=>r.buy===v).length]);
+ $('rBuy').innerHTML=bars(buyC,Math.max(1,...buyC.map(x=>x[1])),v=>v);
+ const payC=PAY.map(([v,t])=>[t,S.filter(r=>r.pay===v).length]);
+ $('rPay').innerHTML=bars(payC,Math.max(1,...payC.map(x=>x[1])),v=>v);
+ const loafC=LOAVES.map(l=>[short(l),S.filter(r=>(r.loaves||[]).includes(l.id)).length]);
+ $('rLoaf').innerHTML=bars(loafC,Math.max(1,...loafC.map(x=>x[1])),v=>v);
+ const featA=FEAT.map(([k,t])=>[t,avg(S.map(r=>r.feat?.[k]).filter(Boolean))]).sort((a,b)=>(b[1]??0)-(a[1]??0));
+ $('rFeat').innerHTML=bars(featA.map(([t,v])=>[t,v??0]),5,v=>v?v.toFixed(1):'–');
+ const miss=S.map(r=>r.missing).filter(Boolean),iss=S.map(r=>r.issues).filter(Boolean);
+ $('rMiss').innerHTML=quotes(miss);$('rIss').innerHTML=quotes(iss);
+ const wl=W.map(w=>[w.name,w.town,(w.interests||[]).join(', '),w.event?'Event: '+w.event:''].filter(Boolean).join(' · '));
+ $('rWl').innerHTML=quotes(wl);
+ summary=[`Frumen MVP test results (${n} survey responses, ${W.length} waitlist sign-ups)`,
+  `Would buy (probably or definitely): ${n?pct(yes,n)+'%':'no data'}`,
+  'Would buy: '+buyC.map(([t,v])=>`${t} ${v}`).join(', '),
+  'Price per loaf: '+payC.map(([t,v])=>`${t} ${v}`).join(', '),
+  'Loaves they would try: '+loafC.map(([t,v])=>`${t} ${v}`).join(', '),
+  'Feature importance (avg of 5): '+featA.map(([t,v])=>`${t} ${v?v.toFixed(1):'-'}`).join('; '),
+  `Ease of use: ${f1(ease)} / 5`,`Solves the problem: ${f1(solve)} / 5`,
+  'Missing features: '+(miss.join(' | ')||'none'),'Problems using the page: '+(iss.join(' | ')||'none')].join('\n');
+}
+
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(summary);$('copyMsg').textContent='Copied.'}
+ catch(e){$('copyMsg').textContent='Copy was blocked here. Select the text above instead.'}
+});
+
+function useLocal(msg){live=false;ROWS=local();$('rState').textContent=msg;render()}
+const timer=setTimeout(()=>{if(!dbReady)useLocal('Results online are not available right now. Showing answers saved on this device.')},10000);
+
+(async()=>{
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db){clearTimeout(timer);dbReady=true;useLocal('Answers are being saved on this device only. Results below come from this device.');return}
+ let got={};
+ const watch=col=>db.collection(col).onSnapshot(snap=>{
+   clearTimeout(timer);dbReady=true;live=true;
+   ROWS[col]=snap.docs.map(d=>d.data());got[col]=1;
+   if(got.signups&&got.survey){$('rState').textContent='Live results from everyone who has used this page. Only the Frumen team can see this section.'}
+   render();
+ },err=>{clearTimeout(timer);dbReady=true;$('rState').textContent='Results are visible to the Frumen team only. Thanks for helping test!';$('rBody').hidden=true});
+ try{watch('signups');watch('survey')}catch(e){clearTimeout(timer);useLocal('Showing answers saved on this device.')}
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
